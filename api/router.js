@@ -15,6 +15,14 @@ import { fileURLToPath } from 'node:url';
 const MGR = ['manager', 'admin'], ADM = ['admin'];
 const SCHEMA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'db', 'schema.sql');
 
+let schemaReady = false;
+async function ensureSchema() {
+  if (schemaReady) return;
+  const t = await one(`select to_regclass('public.settings') s, to_regclass('public.customers') c`);
+  if (!t.s || !t.c) { await q(fs.readFileSync(SCHEMA, 'utf8')); resetConfigCache(); }
+  schemaReady = true;
+}
+
 /* First-run setup from the browser (/setup): no local tools needed. */
 async function setupStatus() {
   const has = (k, min = 1) => (process.env[k] || '').length >= min;
@@ -57,6 +65,9 @@ export default async function handler(req, res) {
     if (M === 'POST' && route !== 'passkit' && !route.startsWith('passkit/') && !String(req.headers['content-type'] || '').includes('application/json'))
       throw new HttpError(415, 'JSON body expected.');
     const ok = (data) => send(res, 200, data);
+
+    // First request on a new database: create the tables automatically (safe to repeat; creates no accounts)
+    if (!route.startsWith('setup/') && route !== 'health') await ensureSchema();
 
     /* ---------- public ---------- */
     if (route === 'health') { await one('select 1'); return ok({ ok: true }); }
