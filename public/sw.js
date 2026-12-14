@@ -1,6 +1,6 @@
 // Takumi Sushi card — service worker: installable PWA + Web Push.
-const SHELL = 'takumi-v1';
-const FILES = ['/card.html', '/card.js', '/common.js', '/app.css', '/icons/icon-192.png'];
+const SHELL = 'takumi-v2';
+const FILES = ['/card', '/card.js', '/common.js', '/app.css', '/icons/icon-192.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil(Promise.all([self.clients.claim(),
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== SHELL).map((k) => caches.delete(k))))])));
@@ -11,7 +11,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(fetch(e.request).then((r) => {
     if (r.ok && FILES.includes(u.pathname)) { const copy = r.clone(); caches.open(SHELL).then((c) => c.put(e.request, copy)); }
     return r;
-  }).catch(() => caches.match(e.request).then((m) => m || (e.request.mode === 'navigate' ? caches.match('/card.html') : undefined))));
+  }).catch(() => caches.match(e.request).then((m) => m || (e.request.mode === 'navigate' ? caches.match('/card') : undefined))));
 });
 self.addEventListener('push', (e) => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data?.text() }; }
