@@ -18,7 +18,7 @@
     },
     {
       "source": "/c/:key",
-      "destination": "/card.html"
+      "destination": "/card"
     }
   ],
   "headers": [
