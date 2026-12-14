@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takumi Sushi · Setup</title>
+<meta name="robots" content="noindex"><link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/app.css">
+<style>
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;margin:0 0 22px}
+.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--line)}
+.num.ok{background:var(--ok);color:#fff}
+pre{background:#121110;color:#f4efe6;border-radius:12px;padding:14px;font-size:13px;white-space:pre-wrap;word-break:break-all}
+.envs span{display:inline-block;margin:3px 6px 3px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="hd"><span class="logo"><span class="mark">匠</span>Takumi Sushi setup</span><a class="btn ghost" href="/admin" style="color:#f4efe6;border-color:#3a3631">Admin</a></div></header>
+<main style="max-width:820px"><h1 style="font-size:40px">Finish setting up your loyalty app</h1><p class="mute">This page checks your Vercel deployment and walks you through the last steps. It never shows your secret values.</p><div id="app"><span class="spin"></span></div></main>
+<script type="module">
+import { $, api, esc, msg } from '/common.js';
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const rnd = () => b64u(crypto.getRandomValues(new Uint8Array(32)));
+async function vapid() {
+  const k = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  return { pub: b64u(await crypto.subtle.exportKey('raw', k.publicKey)), priv: (await crypto.subtle.exportKey('jwk', k.privateKey)).d };
+}
+async function render() {
+  const s = await api('setup/status');
+  const envOk = Object.values(s.env).every(Boolean);
+  const missing = Object.entries(s.env).filter(([, v]) => !v).map(([k]) => k);
+  $('#app').innerHTML = `
+  <div class="step"><span class="num ${s.env.DATABASE_URL ? 'ok' : ''}">1</span><div><h3>Connect the database</h3>
+    <p>In Supabase, open <b>Project Settings → Database → Connection string → Transaction pooler</b>, copy the URI, put your database password in it, and add it to Vercel as <code>DATABASE_URL</code>.</p>
+    <p>Database: <b>${esc(s.db)}</b></p></div></div>
+  <div class="step"><span class="num ${envOk ? 'ok' : ''}">2</span><div><h3>Add the app's secret keys</h3>
+    <div class="envs">${Object.entries(s.env).map(([k, v]) => `<span class="pill ${v ? 'g' : 'r'}">${k}</span>`).join('')}</div>
+    ${envOk ? '<p>All set.</p>' : `<p>These were generated in your browser just now. Copy them, then in Vercel open <b>Settings → Environment Variables</b>, paste the block (Vercel accepts a pasted .env), save, and <b>redeploy</b>.</p>
+    <pre id="gen">…</pre><div class="row"><button id="copy">Copy</button><button class="ghost" id="again">Generate new values</button></div>
+    <p class="mute" style="font-size:14px">Missing now: ${missing.join(', ')}. Keep CRON_SECRET somewhere safe: it's also your setup code below.</p>`}</div></div>
+  <div class="step"><span class="num ${s.admin ? 'ok' : ''}">3</span><div><h3>Create the database tables and your owner account</h3>
+    ${s.admin ? '<p>Done. <a href="/admin">Open the admin dashboard</a>.</p>' : !envOk || s.db.startsWith('unreachable') || s.db === 'not configured' ? '<p class="mute">Finish steps 1 and 2 first.</p>' : `
+    <form id="init"><label>Setup code (the value of CRON_SECRET)</label><input name="secret" type="password" required>
+    <label>Your name</label><input name="name" required><label>Email</label><input name="email" type="email" required>
+    <label>Password (8+ characters)</label><input name="password" type="password" minlength="8" required autocomplete="new-password">
+    <label class="check"><input type="checkbox" name="demo"> <span>Add 60 sample customers so I can explore (removable later in Admin → Customers)</span></label>
+    <div id="imsg"></div><button class="red" style="margin-top:8px">Set up the database</button></form>`}</div></div>
+  <div class="step"><span class="num">4</span><div><h3>Optional extras</h3><p>Email (Resend), SMS (Twilio), Apple Wallet and Google Wallet: see the README. Admin → <b>Setup status</b> shows what's on.</p></div></div>`;
+  if (!envOk) {
+    const fill = async () => { const v = await vapid(); $('#gen').textContent = `SESSION_SECRET=${rnd()}\nQR_SECRET=${rnd()}\nCRON_SECRET=${rnd()}\nVAPID_PUBLIC_KEY=${v.pub}\nVAPID_PRIVATE_KEY=${v.priv}\nVAPID_SUBJECT=mailto:you@your-restaurant.com`; };
+    await fill(); $('#again').onclick = fill; $('#copy').onclick = () => navigator.clipboard.writeText($('#gen').textContent).then(() => ($('#copy').textContent = 'Copied'));
+  }
+  $('#init')?.addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = new FormData(e.target); e.target.querySelector('button').disabled = true;
+    try { const r = await api('setup/init', { body: { secret: f.get('secret'), name: f.get('name'), email: f.get('email'), password: f.get('password'), demo: f.get('demo') === 'on' } });
+      msg('#imsg', true, 'Ready!' + (r.demo ? ' ' + r.demo.split('\n')[0] : '')); setTimeout(render, 1500); }
+    catch (x) { msg('#imsg', false, x.message); e.target.querySelector('button').disabled = false; }
+  });
+}
+render().catch((e) => { $('#app').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>

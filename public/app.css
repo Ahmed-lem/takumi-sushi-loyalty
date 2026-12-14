@@ -1,0 +1,35 @@
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#100f0e);--panel:light-dark(#fffdf8,#1a1816);--ink:light-dark(#141312,#efe9df);--mute:light-dark(#6b645b,#a59d92);--line:light-dark(#e2d9cb,#2e2a26);--red:light-dark(#9b1c1c,#e0574c);--redbg:light-dark(#f6e3df,#3a1714);--ok:light-dark(#2f6b3a,#7cc48a);--okbg:light-dark(#e4f0e3,#16291a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+a{color:var(--red)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+button,.btn{cursor:pointer;border:0;border-radius:999px;padding:11px 18px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button.red,.btn.red{background:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+small,.mute{color:var(--mute)}code{overflow-wrap:anywhere}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header.top{background:#111;color:#f4efe6;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Shippori Mincho B1",serif;font-size:20px;font-weight:800;margin-right:auto;color:inherit;text-decoration:none}
+.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#b3261e;color:#fff;font-size:18px;font-family:"Shippori Mincho B1",serif;flex:none}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--line);white-space:nowrap}
+.pill.r{background:var(--redbg);color:var(--red)}.pill.g{background:var(--okbg);color:var(--ok)}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}.check input{width:22px;height:22px;flex:none;margin:1px 0 0}
+.msg{padding:12px 14px;border-radius:12px;margin:12px 0;font-weight:500}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.err{background:var(--redbg);color:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:grid;place-items:center;padding:16px}
+.modal>div{background:var(--panel);border-radius:20px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(380px,calc(100% - 24px));background:rgba(30,28,26,.96);color:#f4efe6;border-radius:18px;padding:12px 14px;z-index:60;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translate(-50%,-30px);opacity:0}}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite;display:inline-block}@keyframes sp{to{transform:rotate(360deg)}}
+.list{list-style:none;padding:0;margin:0}.list li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between}
+.hide{display:none!important}

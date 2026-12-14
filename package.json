@@ -1,0 +1,19 @@
+{
+  "name": "takumi-sushi-loyalty",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "setup:demo": "node scripts/setup.js --demo",
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "passkit-generator": "^3.1.11",
+    "pg": "^8.13.1",
+    "web-push": "^3.6.7"
+  }
+}

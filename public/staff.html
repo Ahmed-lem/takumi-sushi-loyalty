@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Takumi Sushi · Staff</title>
+<meta name="theme-color" content="#121110"><meta name="robots" content="noindex">
+<link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+<style>
+.scan{background:#121110;color:#f4efe6;border-radius:20px;padding:18px}
+.vf{position:relative;aspect-ratio:4/3;border-radius:14px;background:#1f1d1b;display:grid;place-items:center;text-align:center;overflow:hidden;margin-bottom:14px;color:#bdb4a7;font-size:14px}
+.vf video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vf .frame{position:absolute;inset:14%;border:3px solid #ff8a7a;border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none}
+.scan label{color:#cfc7bb}.scan select,.scan input{background:#1f1d1b;border-color:#3a3631;color:#f4efe6}
+.scan .btn.ghost,.scan button.ghost{color:#f4efe6;border-color:#3a3631}
+.cust h2{font-size:30px;margin:0}
+.mini{display:flex;gap:6px;margin:12px 0}.mini i{flex:1;height:14px;border-radius:7px;background:var(--line)}.mini i.on{background:var(--red)}
+.platepick{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.platepick label{margin:0;font-weight:400;display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.platepick input{width:64px;padding:6px}
+.done{position:fixed;inset:0;z-index:70;display:grid;place-items:center;text-align:center;color:#fff;padding:20px;animation:pop .3s}
+.done.ok{background:rgba(31,92,44,.96)}.done.err{background:rgba(140,24,24,.96)}.done h2{font-size:clamp(28px,6vw,46px)}
+</style>
+</head>
+<body>
+<header class="top"><div class="hd"><a class="logo" href="/staff"><span class="mark">匠</span><span class="rname">Takumi Sushi</span>&nbsp;<small style="color:#bdb4a7;font-family:inherit;font-size:14px">staff</small></a><span id="who" style="font-size:14px;color:#cfc7bb"></span></div></header>
+<main id="app"><p class="mute"><span class="spin"></span> Loading…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script type="module" src="/staff.js"></script>
+</body>
+</html>
