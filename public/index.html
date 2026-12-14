@@ -46,7 +46,7 @@ footer{max-width:1240px;margin:auto;padding:20px 16px 40px;font-size:14px;color:
 <script type="module">
 import { $, api, msg, modal, esc } from '/common.js';
 {
-  api('config').then((c) => { document.title = 'Join ' + c.restaurant; $('#rname').textContent = c.restaurant; $('#v1').textContent = c.visits + ' visits'; $('#p1').textContent = c.plates + ' free sushi plates'; }).catch(() => {});
+  api('config').catch((e) => { if (e.status === 503) location.href = '/setup'; throw e; }).then((c) => { document.title = 'Join ' + c.restaurant; $('#rname').textContent = c.restaurant; $('#v1').textContent = c.visits + ' visits'; $('#p1').textContent = c.plates + ' free sushi plates'; }).catch(() => {});
   try { const k = localStorage.getItem('tk_card'); if (k) $('a[href="/card"]').href = '/c/' + k; } catch {}
   $('#join').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = new FormData(e.target), on = (n) => f.get(n) === 'on';

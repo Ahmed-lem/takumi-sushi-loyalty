@@ -31,7 +31,7 @@ async function render() {
   const missing = Object.entries(s.env).filter(([, v]) => !v).map(([k]) => k);
   $('#app').innerHTML = `
   <div class="step"><span class="num ${s.env.DATABASE_URL ? 'ok' : ''}">1</span><div><h3>Connect the database</h3>
-    <p>In Supabase, open <b>Project Settings → Database → Connection string → Transaction pooler</b>, copy the URI, put your database password in it, and add it to Vercel as <code>DATABASE_URL</code>.</p>
+    <p><b>Easiest:</b> in Vercel open your project → <b>Storage</b> → <b>Create Database</b> → <b>Supabase</b> (free plan) → connect it to this project, then <b>redeploy</b>. Vercel adds the connection automatically.</p><p class="mute" style="font-size:14px">Already have a Supabase project? Copy <b>Connect → Transaction pooler</b> URI (with your password) into a Vercel variable named <code>DATABASE_URL</code>, then redeploy.</p>
     <p>Database: <b>${esc(s.db)}</b></p></div></div>
   <div class="step"><span class="num ${envOk ? 'ok' : ''}">2</span><div><h3>Add the app's secret keys</h3>
     <div class="envs">${Object.entries(s.env).map(([k, v]) => `<span class="pill ${v ? 'g' : 'r'}">${k}</span>`).join('')}</div>

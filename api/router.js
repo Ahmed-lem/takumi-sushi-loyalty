@@ -6,7 +6,7 @@ import * as A from '../lib/admin.js';
 import { runDaily, runDueCampaigns } from '../lib/automations.js';
 import { emailReady, setBase, smsReady, vapid } from '../lib/notify.js';
 import { appleReady, buildApplePass, ensureGoogleClass, googleReady, googleSaveUrl, passkitService } from '../lib/wallet.js';
-import { one, q, safeEqual, validEmail, resetConfigCache } from '../lib/core.js';
+import { one, q, safeEqual, validEmail, resetConfigCache, dbUrl } from '../lib/core.js';
 import { hashPassword } from '../lib/auth.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +18,7 @@ const SCHEMA = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'db
 /* First-run setup from the browser (/setup): no local tools needed. */
 async function setupStatus() {
   const has = (k, min = 1) => (process.env[k] || '').length >= min;
-  const env = { DATABASE_URL: has('DATABASE_URL'), SESSION_SECRET: has('SESSION_SECRET', 16), QR_SECRET: has('QR_SECRET', 16), CRON_SECRET: has('CRON_SECRET', 16),
+  const env = { DATABASE_URL: !!dbUrl(), SESSION_SECRET: has('SESSION_SECRET', 16), QR_SECRET: has('QR_SECRET', 16), CRON_SECRET: has('CRON_SECRET', 16),
     VAPID_PUBLIC_KEY: has('VAPID_PUBLIC_KEY'), VAPID_PRIVATE_KEY: has('VAPID_PRIVATE_KEY') };
   let dbState = 'not configured', admin = false;
   if (env.DATABASE_URL) {
